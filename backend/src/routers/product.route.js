@@ -9,9 +9,10 @@ import {
 
 const router = express.Router();
 
-// /api/products
 router.post("/createProduct", createProduct);
 router.get("/getProducts", getProducts);
+
+// ✅ MUST HAVE SLASH BEFORE :id
 router.get("/getProduct/:id", getProduct);
 router.put("/updateProduct/:id", updateProduct);
 router.delete("/deleteProduct/:id", deleteProduct);

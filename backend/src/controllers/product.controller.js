@@ -1,69 +1,97 @@
 import { Product } from "../models/product.model.js";
 
-// CREATE product
-const createProduct = async (req, res) => {
+// ✅ CREATE PRODUCT
+export const createProduct = async (req, res) => {
   try {
-    const { name, price, features } = req.body;
-
-    const product = await Product.create({
-      name,
-      price,
-      features,
+    const product = await Product.create(req.body);
+    res.status(201).json(product);
+  } catch (error) {
+    res.status(500).json({
+      message: "Server error",
+      error: error.message,
     });
-
-    res.status(201).json({ message: "Product created", product });
-  } catch (err) {
-    res.status(500).json({ message: "Server error", error: err.message });
   }
 };
 
-// GET all
-const getProducts = async (req, res) => {
+// ✅ GET ALL PRODUCTS
+export const getProducts = async (req, res) => {
   try {
     const products = await Product.find();
-    res.json(products);
-  } catch (err) {
-    res.status(500).json({ message: "Server error", error: err.message });
+    res.status(200).json(products);
+  } catch (error) {
+    res.status(500).json({
+      message: "Server error",
+      error: error.message,
+    });
   }
 };
 
-// GET one
-const getProduct = async (req, res) => {
+// ✅ GET SINGLE PRODUCT BY ID
+export const getProduct = async (req, res) => {
   try {
-    const product = await Product.findById(req.params.id);
-    if (!product) return res.status(404).json({ message: "Product not found" });
+    const { id } = req.params;
 
-    res.json(product);
-  } catch (err) {
-    res.status(500).json({ message: "Server error", error: err.message });
+    const product = await Product.findById(id);
+
+    if (!product) {
+      return res.status(404).json({
+        message: "Product not found",
+      });
+    }
+
+    res.status(200).json(product);
+  } catch (error) {
+    res.status(500).json({
+      message: "Server error",
+      error: error.message,
+    });
   }
 };
 
-// UPDATE
-const updateProduct = async (req, res) => {
+// ✅ UPDATE PRODUCT
+export const updateProduct = async (req, res) => {
   try {
-    const product = await Product.findByIdAndUpdate(req.params.id, req.body, {
+    const { id } = req.params;
+
+    const product = await Product.findByIdAndUpdate(id, req.body, {
       new: true,
     });
 
-    if (!product) return res.status(404).json({ message: "Product not found" });
+    if (!product) {
+      return res.status(404).json({
+        message: "Product not found",
+      });
+    }
 
-    res.json({ message: "Product updated", product });
-  } catch (err) {
-    res.status(500).json({ message: "Server error", error: err.message });
+    res.status(200).json(product);
+  } catch (error) {
+    res.status(500).json({
+      message: "Server error",
+      error: error.message,
+    });
   }
 };
 
-// DELETE
-const deleteProduct = async (req, res) => {
+// ✅ DELETE PRODUCT
+export const deleteProduct = async (req, res) => {
   try {
-    const product = await Product.findByIdAndDelete(req.params.id);
-    if (!product) return res.status(404).json({ message: "Product not found" });
+    const { id } = req.params;
 
-    res.json({ message: "Product deleted" });
-  } catch (err) {
-    res.status(500).json({ message: "Server error", error: err.message });
+    const product = await Product.findByIdAndDelete(id);
+
+    if (!product) {
+      return res.status(404).json({
+        message: "Product not found",
+      });
+    }
+
+    res.status(200).json({
+      message: "Product deleted successfully",
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Server error",
+      error: error.message,
+    });
   }
 };
-
-export { createProduct, getProducts, getProduct, updateProduct, deleteProduct };

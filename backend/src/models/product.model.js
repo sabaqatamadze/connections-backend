@@ -5,22 +5,27 @@ const productSchema = new Schema(
     name: {
       type: String,
       required: true,
-      trim: true,
     },
-
-    price: {
+    description: String,
+    basePrice: {
       type: Number,
       required: true,
     },
-
-    // small features: ["fast", "secure", "HD", "lifetime"]
-    features: {
-      type: [String],
-      default: [],
+    type: {
+      type: String,
+      enum: ["rent", "buy", "subscription"],
+      required: true,
     },
+    features: [
+      {
+        name: String,
+        price: Number,
+        included: Boolean,
+      },
+    ],
   },
-
   { timestamps: true }
 );
 
+// ✅ THIS IS WHAT YOU EXPORT
 export const Product = mongoose.model("Product", productSchema);
