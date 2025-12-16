@@ -13,8 +13,8 @@ const productSchema = new Schema(
     },
     type: {
       type: String,
-      enum: ["rent", "buy", "subscription"],
-      required: true,
+      enum: ["buy"],
+      default: "buy",
     },
     features: [
       {
