@@ -1,24 +1,59 @@
+import express from "express";
+import mongoose from "mongoose";
 import dotenv from "dotenv";
-import connectDB from "./confing/database.js";
-import app from "./app.js";
-dotenv.config({
-  path: "./.env",
+import cors from "cors";
+import productRoutes from "./routers/product.route.js";
+
+dotenv.config();
+
+const app = express();
+
+app.use(
+  cors({
+    origin: ["http://localhost:4000"],
+  }),
+);
+
+app.use(express.json());
+
+// API key middleware
+app.use((req, res, next) => {
+  const apiKey = req.headers["x-api-key"];
+
+  if (apiKey !== process.env.API_KEY) {
+    return res.status(403).json({ error: "Forbidden. Invalid API Key" });
+  }
+
+  next();
 });
 
-const startServer = async () => {
+// ✅ product routes
+app.use("/api/v1/products", productRoutes);
+
+// root route
+app.get("/", (req, res) => {
+  res.send("API running");
+});
+
+// Connect MongoDB
+const connectDB = async () => {
   try {
-    await connectDB();
-    app.on("error", (error) => {
-      console.log("ERROR", error);
-      throw error;
-    });
-    app.listen(process.env.PORT || 8000, () => {
-      console.log(`Server is running on port :
-            ${process.env.PORT}`);
-    });
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("MongoDB connected successfully");
   } catch (error) {
-    console.log("MongoDB connection failed!!", error);
+    console.error("MongoDB connection failed:", error);
+    process.exit(1);
   }
+};
+
+const PORT = process.env.PORT || 4000;
+
+const startServer = async () => {
+  await connectDB();
+
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
 };
 
 startServer();

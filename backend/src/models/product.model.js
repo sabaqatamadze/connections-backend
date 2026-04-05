@@ -24,7 +24,7 @@ const productSchema = new Schema(
       },
     ],
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 // ✅ THIS IS WHAT YOU EXPORT

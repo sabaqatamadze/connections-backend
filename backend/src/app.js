@@ -5,7 +5,12 @@ const app = express();
 
 app.use(express.json());
 
-// ✅ THIS LINE IS CRITICAL
+// product routes
 app.use("/api/v1/products", productRoutes);
+
+// root route (optional)
+app.get("/", (req, res) => {
+  res.send("API running");
+});
 
 export default app;
