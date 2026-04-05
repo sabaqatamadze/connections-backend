@@ -6,21 +6,13 @@ const productSchema = new Schema(
       type: String,
       required: true,
     },
-    description: String,
-    basePrice: {
-      type: Number,
-      required: true,
-    },
-    type: {
+    description: {
       type: String,
-      enum: ["buy"],
-      default: "buy",
+      required: true,
     },
     features: [
       {
         name: String,
-        price: Number,
-        included: Boolean,
       },
     ],
   },
