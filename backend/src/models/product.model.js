@@ -15,10 +15,6 @@ const productSchema = new Schema(
         name: String,
       },
     ],
-    footer: {
-      type: "String",
-      required: true,
-    },
   },
   { timestamps: true },
 );
