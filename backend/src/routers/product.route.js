@@ -9,10 +9,10 @@ import {
 
 const router = express.Router();
 
-router.post("/createProduct", createProduct);
-router.get("/getProducts", getProducts);
-router.get("/getProduct/:id", getProduct);
-router.put("/updateProduct/:id", updateProduct);
-router.delete("/deleteProduct/:id", deleteProduct);
+router.post("/", createProduct); // POST /products
+router.get("/", getProducts); // GET /products
+router.get("/:id", getProduct); // GET /products/:id
+router.put("/:id", updateProduct); // PUT /products/:id
+router.delete("/:id", deleteProduct); // DELETE /products/:id
 
 export default router;
