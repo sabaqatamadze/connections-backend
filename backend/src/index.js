@@ -10,7 +10,10 @@ const app = express();
 
 app.use(
   cors({
-    origin: ["http://localhost:5173"],
+    origin: [
+      "http://localhost:5173,https://connections-frontend-tau.vercel.app/",
+      "https://connections-frontend-tau.vercel.app/",
+    ],
   }),
 );
 
