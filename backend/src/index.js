@@ -11,7 +11,7 @@ const app = express();
 app.use(
   cors({
     origin: [
-      "http://localhost:5173",
+      "https://connectionsge.com/",
       "https://connections-frontend-tau.vercel.app",
     ],
   }),
