@@ -11,7 +11,7 @@ const app = express();
 app.use(
   cors({
     origin: [
-      "https://connectionsge.com/",
+      "https://connectionsge.com",
       "https://connections-frontend-tau.vercel.app",
     ],
   }),
