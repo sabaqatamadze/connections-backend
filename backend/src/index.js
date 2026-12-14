@@ -21,12 +21,10 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 
-// Handle preflight requests before API key middleware
 app.options(/.*/, cors(corsOptions));
 
 app.use(express.json());
 
-// API key middleware
 app.use((req, res, next) => {
   const apiKey = req.headers["x-api-key"];
 
@@ -39,15 +37,12 @@ app.use((req, res, next) => {
   next();
 });
 
-// Product routes
 app.use("/api/v1/products", productRoutes);
 
-// Root route
 app.get("/", (req, res) => {
   res.send("API running");
 });
 
-// Connect MongoDB
 const connectDB = async () => {
   try {
     await mongoose.connect(process.env.MONGO_URI);
