@@ -15,7 +15,6 @@ const corsOptions = {
     "https://connections-frontend-tau.vercel.app",
     "http://localhost:5173",
   ],
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization", "x-api-key"],
 };
 
