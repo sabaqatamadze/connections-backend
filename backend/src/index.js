@@ -8,14 +8,21 @@ dotenv.config();
 
 const app = express();
 
-app.use(
-  cors({
-    origin: [
-      "https://connectionsge.com",
-      "https://connections-frontend-tau.vercel.app",
-    ],
-  }),
-);
+const corsOptions = {
+  origin: [
+    "https://connectionsge.com",
+    "https://www.connectionsge.com",
+    "https://connections-frontend-tau.vercel.app",
+    "http://localhost:5173",
+  ],
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization", "x-api-key"],
+};
+
+app.use(cors(corsOptions));
+
+// Handle preflight requests before API key middleware
+app.options(/.*/, cors(corsOptions));
 
 app.use(express.json());
 
@@ -24,16 +31,18 @@ app.use((req, res, next) => {
   const apiKey = req.headers["x-api-key"];
 
   if (apiKey !== process.env.API_KEY) {
-    return res.status(403).json({ error: "Forbidden. Invalid API Key" });
+    return res.status(403).json({
+      error: "Forbidden. Invalid API Key",
+    });
   }
 
   next();
 });
 
-// ✅ product routes
+// Product routes
 app.use("/api/v1/products", productRoutes);
 
-// root route
+// Root route
 app.get("/", (req, res) => {
   res.send("API running");
 });
